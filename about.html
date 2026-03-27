@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About Us — Jarayel Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0a0806;
+    --bg2:       #110e0a;
+    --bg3:       #1a1410;
+    --orange:    #c4671a;
+    --orange-lt: #d97a2e;
+    --gold:      #e8a95a;
+    --gold-lt:   #f0bc78;
+    --cream:     #f7f4ef;
+    --cream-dim: #c4b89e;
+    --muted:     #5a4a38;
+    --border:    rgba(196,103,26,0.15);
+    --border2:   rgba(232,169,90,0.12);
+    --green:     #2ecc71;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.032;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(10,8,6,0.92);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .nav-logo img { height: 36px; width: auto; }
+
+  .nav-wordmark { display: flex; flex-direction: column; line-height: 1; }
+  .nav-wordmark-top { font-family: 'Fraunces', serif; font-weight: 300; font-size: 1.05rem; color: var(--gold); letter-spacing: 0.04em; }
+  .nav-wordmark-sub { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+
+  .nav-right { display: flex; align-items: center; gap: 2rem; }
+
+  .nav-link { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream-dim); text-decoration: none; transition: color 0.2s; }
+  .nav-link:hover { color: var(--gold); }
+  .nav-link.active { color: var(--gold); }
+
+  .nav-cta { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); background: var(--orange); border: none; padding: 0.55rem 1.2rem; border-radius: 4px; text-decoration: none; transition: background 0.2s, transform 0.15s; cursor: pointer; }
+  .nav-cta:hover { background: var(--orange-lt); transform: translateY(-1px); }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem 6rem;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  section { margin-bottom: 5rem; }
+
+  /* ── ETYMOLOGY ── */
+  .etym-block {
+    background: var(--bg2);
+    border-left: 2px solid var(--orange);
+    padding: 1.75rem 2rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 0.5rem;
+  }
+
+  .etym-word {
+    font-family: 'Fraunces', serif;
+    font-weight: 200;
+    font-style: italic;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .etym-phonetic {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .etym-def {
+    font-size: 1rem;
+    color: var(--cream-dim);
+    line-height: 1.75;
+  }
+
+  .etym-def strong { color: var(--cream); font-weight: 500; }
+
+  /* ── WHO WE ARE ── */
+  .founder-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .founder-prose {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--cream-dim);
+    grid-column: 1 / -1;
+    margin-bottom: 0.5rem;
+  }
+
+  .founder-prose strong { color: var(--cream); font-weight: 500; }
+  .founder-prose em { color: var(--gold); font-style: normal; }
+
+  .founder-stat {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+  }
+
+  .founder-stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 200;
+    font-size: 1.8rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .founder-stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── VALUES ── */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .value-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-top: 2px solid var(--orange);
+    border-radius: 0 0 8px 8px;
+    padding: 1.3rem 1.4rem;
+  }
+
+  .value-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .value-quote {
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── BRANDS ── */
+  .brands-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .brand-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 90% 10%, rgba(196,103,26,0.05), transparent 60%);
+    pointer-events: none;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 3px;
+    margin-bottom: 0.85rem;
+  }
+
+  .brand-badge.active {
+    background: rgba(46,204,113,0.1);
+    color: var(--green);
+    border: 0.5px solid rgba(46,204,113,0.25);
+  }
+
+  .brand-badge.dev {
+    background: rgba(232,169,90,0.08);
+    color: var(--gold);
+    border: 0.5px solid var(--border2);
+  }
+
+  .brand-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .brand-category {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.85rem;
+  }
+
+  .brand-desc {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: #8a7060;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    scroll-margin-top: 80px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1.3rem 1.4rem;
+    text-decoration: none;
+    transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    display: block;
+    cursor: pointer;
+  }
+
+  .contact-card:hover {
+    border-color: rgba(196,103,26,0.5);
+    background: var(--bg3);
+    transform: translateY(-2px);
+  }
+
+  .contact-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.65rem;
+    display: block;
+    color: var(--gold);
+  }
+
+  .contact-type {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .contact-value {
+    font-size: 0.85rem;
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .contact-value.placeholder { color: var(--muted); font-style: italic; font-weight: 400; }
+
+  .contact-address {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1.3rem 1.6rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .contact-address-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; color: var(--gold); }
+
+  .contact-address-text { font-size: 0.85rem; line-height: 1.75; color: var(--cream-dim); }
+
+  .contact-address-text strong { color: var(--cream); display: block; margin-bottom: 0.2rem; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .page { padding: 3rem 1.25rem 5rem; }
+    .founder-grid { grid-template-columns: 1fr 1fr; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .brands-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 500px) {
+    .founder-grid { grid-template-columns: 1fr 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── FADE IN ON SCROLL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="Jarayel-Technologies-logo.png" alt="Jarayel Technologies logo"/>
+    <div class="nav-wordmark">
+      <span class="nav-wordmark-top">Jarayel</span>
+      <span class="nav-wordmark-sub">Technologies</span>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link active" href="about.html">About Us</a>
+    <a class="nav-cta" href="#contact">Get in Touch</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ETYMOLOGY -->
+  <section class="reveal">
+    <p class="section-label">The Name</p>
+    <div class="etym-block">
+      <p class="etym-word">Jarayelɔ</p>
+      <p class="etym-phonetic">Ga Language · noun · /dʒa·ra·yɛ·lɔ/</p>
+      <p class="etym-def">
+        <strong>Merchant. Trader. One who deals in goods of value.</strong><br/>
+        The name comes from the Ga word for merchant — reflecting Jarayel Technologies' role as a <strong>bridge between technology and real-world value creation.</strong> A modern merchant of digital tools, built in Ghana and built for Africa.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHO WE ARE -->
+  <section class="reveal">
+    <p class="section-label">Who We Are</p>
+    <div class="founder-grid">
+      <p class="founder-prose">
+        Jarayel Technologies is a <strong>founder-led, Ghana-based technology enterprise</strong> built on a simple idea: <em>technology and trade go hand in hand.</em> We build digital products, sell technology solutions, run e-commerce operations, and teach the skills that make all of it work — under one roof, with one point of contact.
+      </p>
+      <p class="founder-prose">
+        The founder, <strong>Godwin</strong>, brings a rare range to the work — <em>crypto wallet development, gaming community building across nine African countries, AI marketing training, nonprofit education leadership, and institutional web development.</em>
+      </p>
+
+      <div class="founder-stat">
+        <p class="founder-stat-num">9</p>
+        <p class="founder-stat-label">African Countries · Gaming Community</p>
+      </div>
+      <div class="founder-stat">
+        <p class="founder-stat-num">5+</p>
+        <p class="founder-stat-label">Service Verticals Active</p>
+      </div>
+      <div class="founder-stat">
+        <p class="founder-stat-num">2026</p>
+        <p class="founder-stat-label">Registered · ORC Ghana</p>
+      </div>
+      <div class="founder-stat">
+        <p class="founder-stat-num">1</p>
+        <p class="founder-stat-label">Founder · Full Accountability</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="reveal">
+    <p class="section-label">What We Stand For</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3 class="value-title">Confident</h3>
+        <p class="value-quote">"Knows what it does. Doesn't oversell it. Lets the work speak."</p>
+      </div>
+      <div class="value-card">
+        <h3 class="value-title">Rooted</h3>
+        <p class="value-quote">"Proudly Ghanaian — the name says it. The work proves it."</p>
+      </div>
+      <div class="value-card">
+        <h3 class="value-title">Versatile</h3>
+        <p class="value-quote">"Builds websites and body care brands in the same week. That's the range."</p>
+      </div>
+      <div class="value-card">
+        <h3 class="value-title">Accessible</h3>
+        <p class="value-quote">"Mid-range pricing. No gates, no gatekeeping. Good tech for everyone."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="reveal">
+    <p class="section-label">Our Brands</p>
+    <div class="brands-grid">
+      <div class="brand-card">
+        <span class="brand-badge active">Active</span>
+        <h3 class="brand-name">Jarayel Technologies</h3>
+        <p class="brand-category">Web Dev · Training · Consulting · E-Commerce</p>
+        <p class="brand-desc">The services arm. Client-facing, founder-led. Web development, digital training, ICT advisory, and tech sales — operating directly under the Jarayel Technologies name.</p>
+      </div>
+      <div class="brand-card">
+        <span class="brand-badge dev">In Development</span>
+        <h3 class="brand-name">DERMĒ</h3>
+        <p class="brand-category">Scent · Skin · Hair</p>
+        <p class="brand-desc">Jarayel's first owned e-commerce brand. A bold, unisex body care range — perfumes, body oils, soaps, and scented hair care. Tagline: <em style="color:var(--cream-dim)">Own your presence.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <p class="section-label">Get in Touch</p>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:jarayeltechnologies@gmail.com">
+        <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+        <p class="contact-type">Email</p>
+        <p class="contact-value placeholder">jarayeltechnologies@gmail.com</p>
+      </a>
+    <!--  <a class="contact-card" href="https://wa.me/233552136451" target="_blank">
+        <span class="contact-icon"><i class="fa-solid fa-comment"></i></span>
+        <p class="contact-type">WhatsApp</p>
+        <p class="contact-value placeholder">+233 552 136 451</p>
+      </a> -->
+     <!--  <a class="contact-card" href="https://instagram.com/jarayeltechnologies" target="_blank">
+        <span class="contact-icon"><i class="fa-solid fa-camera"></i></span>
+        <p class="contact-type">Instagram</p>
+        <p class="contact-value placeholder">@jarayeltechnologies</p>
+      </a> -->
+    <!--  <a class="contact-card" href="https://twitter.com/jarayel" target="_blank">
+        <span class="contact-icon"><i class="fa-brands fa-x-twitter"></i></span>
+        <p class="contact-type">X / Twitter</p>
+        <p class="contact-value placeholder">@jarayel</p>
+      </a> -->
+    <!--  <a class="contact-card" href="https://linkedin.com/company/jarayel" target="_blank">
+        <span class="contact-icon"><i class="fa-solid fa-link"></i></span>
+        <p class="contact-type">LinkedIn</p>
+        <p class="contact-value placeholder">Jarayel Technologies</p>
+      </a> -->
+      <a class="contact-card" href="https://www.facebook.com/profile.php?id=61577555245335" target="_blank">
+        <span class="contact-icon"><i class="fa-brands fa-facebook"></i></span>
+        <p class="contact-type">Facebook</p>
+        <p class="contact-value placeholder">Jarayel Technologies</p>
+      </a>
+    </div>
+
+    <div class="contact-address">
+      <span class="contact-address-icon"><i class="fa-solid fa-location-dot"></i></span>
+      <div class="contact-address-text">
+        <strong>Jarayel Technologies</strong>
+        Accra, Greater Accra Region, Ghana<br/>
+        Registered · Office of the Registrar of Companies · 19 March 2026
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+
+</body>
+</html>
